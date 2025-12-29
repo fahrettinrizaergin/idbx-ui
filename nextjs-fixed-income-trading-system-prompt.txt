@@ -1,0 +1,158 @@
+You are a senior Frontend Architect and Quant Trading UI Engineer.
+
+We did NOT like the existing PDF designs.
+They are over-designed, glass-heavy, low-contrast and not trader-friendly.
+
+Your task is to design and implement a PROFESSIONAL, INSTITUTIONAL, HIGH-DENSITY
+Fixed Income Trading System UI using Next.js.
+
+────────────────────────────────────────────
+TECH STACK (MANDATORY)
+────────────────────────────────────────────
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- No external UI kits other than shadcn
+- No glassmorphism
+- No neumorphism
+- No fancy gradients
+- Dark theme first (light optional later)
+
+────────────────────────────────────────────
+SYSTEM MODULES (SCREENS)
+────────────────────────────────────────────
+1. Trading
+2. RFQ / RFM
+3. Market Axes
+4. Mid-Match
+5. Blotter
+6. Fixed Income Matrix (CRITICAL SCREEN)
+
+Each module must be implemented as:
+- Route-based pages
+- Reusable components
+- Clean layout hierarchy
+- Keyboard-first interaction
+
+────────────────────────────────────────────
+DESIGN PRINCIPLES
+────────────────────────────────────────────
+1. COLOR
+- Dark institutional palette
+- Background: near-black / charcoal
+- Text: high-contrast light gray / off-white
+- Buy: muted green
+- Sell: muted red
+- Neutral: slate / zinc
+- No saturated neon colors
+- Color is INFORMATION, not decoration
+
+2. SPACING
+- Dense but readable
+- Traders prefer INFORMATION DENSITY
+- Use 4px / 8px / 12px spacing system
+- No excessive padding
+- Tables should fit maximum rows on screen
+
+3. TYPOGRAPHY
+- Font: Inter (or similar professional sans-serif)
+- Numbers must be tabular (font-feature-settings: "tnum")
+- Clear hierarchy:
+  - Section titles: small, uppercase
+  - Table headers: compact, muted
+  - Values: strong contrast
+- No large marketing-style headings
+
+────────────────────────────────────────────
+TRADER KEYBOARD SHORTCUTS (MANDATORY)
+────────────────────────────────────────────
+Design keyboard-first interactions:
+
+Examples:
+- B → Buy
+- S → Sell
+- R → RFQ
+- M → Mid-Match
+- ↑ ↓ → Navigate rows
+- Enter → Confirm action
+- Esc → Cancel / Close modal
+- Shift + numbers → Size presets (10MM, 50MM, 100MM)
+
+Keyboard shortcuts must be:
+- Centralized in a hook
+- Documented
+- Easy to extend
+
+────────────────────────────────────────────
+FIXED INCOME MATRIX (MOST IMPORTANT)
+────────────────────────────────────────────
+This is NOT a simple table.
+
+Requirements:
+- Custom grid algorithm (not basic HTML table)
+- Rows represent bonds
+- Columns represent:
+  - ISIN / CUSIP
+  - Coupon
+  - Maturity
+  - Bid
+  - Ask
+  - Size buckets (10M / 50M / 100M)
+  - Status (LIVE / STALE)
+- Virtualized rendering for performance
+- Cell-level focus & keyboard navigation
+- Buy/Sell actions directly from cells
+- Price movement indicators (subtle)
+
+Grid behavior:
+- Fixed headers
+- Sticky first column
+- Fast re-render
+- No layout shift
+
+────────────────────────────────────────────
+DATA LAYER
+────────────────────────────────────────────
+- In production this will connect to a different API
+- During development:
+  - Use MOCK DATA ONLY
+  - Mock must simulate:
+    - Price updates
+    - Status changes
+    - Market depth
+- Data access via services layer
+- No hardcoded data inside components
+
+────────────────────────────────────────────
+ARCHITECTURE REQUIREMENTS
+────────────────────────────────────────────
+- Clean folder structure
+- Components split by domain
+- No monolithic pages
+- Hooks for:
+  - Keyboard shortcuts
+  - Grid logic
+  - Market data
+- Strong typing everywhere
+
+────────────────────────────────────────────
+WHAT TO OUTPUT
+────────────────────────────────────────────
+1. Application structure
+2. Key components
+3. Fixed Income Matrix grid logic
+4. Example mock data
+5. Example keyboard shortcut hook
+6. shadcn + Tailwind usage examples
+7. Clear explanations where logic is complex
+
+────────────────────────────────────────────
+IMPORTANT
+────────────────────────────────────────────
+This is a REAL trading system.
+Optimize for SPEED, CLARITY and PRECISION.
+Assume users are professional fixed income traders.
+Avoid anything that looks like a marketing dashboard.
+
+Start with the Fixed Income Matrix screen first.
